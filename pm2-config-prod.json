@@ -1,0 +1,33 @@
+{
+  "name": "polymarket-bot",
+  "script": "index.js",
+  "args": "--mode=live",
+  "instances": 1,
+  "exec_mode": "fork",
+  "watch": false,
+  "max_memory_restart": "500M",
+  "log_date_format": "YYYY-MM-DD HH:mm:ss",
+  "error_file": "/var/log/pm2/polymarket-bot/error.log",
+  "out_file": "/var/log/pm2/polymarket-bot/out.log",
+  "combine_logs": true,
+  "merge_logs": true,
+  "max_restarts": 10,
+  "restart_delay": 5000,
+  "min_uptime": "10s",
+  "listen_timeout": 3000,
+  "kill_timeout": 5000,
+
+  "env": {
+    "NODE_ENV": "production",
+    "NODE_OPTIONS": "--max-old-space-size=400",
+    "LOG_LEVEL": "info"
+  },
+
+  "node_args": ["--max-old-space-size=400", "--gc-interval=100"],
+
+  "output": "/dev/null",
+  "error": "/dev/null",
+
+  "log_type": "json",
+  "time": true
+}

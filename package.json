@@ -1,0 +1,33 @@
+{
+  "name": "polymarket-bot",
+  "version": "1.0.0",
+  "description": "Bot Polymarket avec stratégie momentum BTC 5min",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "backtest": "node index.js --mode=backtest",
+    "test": "node index.js --mode=test",
+    "live": "node index.js --mode=live",
+    "backtest:30d": "node backtest-30d.js",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:logs": "pm2 logs polymarket-bot",
+    "pm2:monit": "pm2 monit"
+  },
+  "dependencies": {
+    "@polymarket/clob-client": "^5.3.0",
+    "axios": "^1.7.9",
+    "ccxt": "^4.4.2",
+    "cli-table3": "^0.6.5",
+    "colors": "^1.4.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.4",
+    "node-cron": "^3.0.3",
+    "technicalindicators": "^3.1.0",
+    "winston": "^3.17.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
